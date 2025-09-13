@@ -1,0 +1,15 @@
+deploy-prod:
+  stage: build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: always
+    - when: never   
+  tags:
+    - docker-registry
+    - prod
+    - dev
+  script:
+    - pwd; ls -la; ls -la php
+    - echo "This job deploys something from the $CI_COMMIT_BRANCH branch."
+    - scripts/docker-build-php-all-images.sh
+    - scripts/docker-push-php-all-images.sh
